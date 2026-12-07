@@ -30,12 +30,11 @@ N=0
 for d in "$ROOT"/*/; do
   DEST="$d$REL"
   HIT=0
-  for f in ZBScrew_3DPrint_0.5.xml ZBScrew_3DPrint_0.3.xml ZBScrew_3DPrint_0.2.xml; do
-    if [ -f "$DEST/$f" ]; then
-      rm -f "$DEST/$f" && echo "[完成] 已删除：$DEST/$f" && HIT=$((HIT+1))
+  for f in "$DEST"/ZBS*.xml; do
+    if [ -f "$f" ]; then
+      rm -f "$f" && echo "[完成] 已删除：$f" && HIT=$((HIT+1))
     fi
   done
-  rm -f "$DEST/ZBScrew_3DPrint.xml"
   if [ "$HIT" -gt 0 ]; then N=$((N+1)); fi
 done
 
@@ -44,9 +43,9 @@ if [ "$N" -eq 0 ]; then
   echo "[提示] 没有找到已安装的螺纹规格，可能之前没装过或已经删了。"
   popup "【紫宝石DIY】卸载提示" "caution" "没有找到已安装的螺纹规格，|可能之前没装过或已经删了。|官网：www.zibaoshi.com"
 else
-  echo "[完成] 共从 $N 个版本目录删除三档螺纹规格。"
+  echo "[完成] 共从 $N 个版本目录删除 ZBS 螺纹规格文件。"
   echo "请重启 Fusion 360，螺纹下拉里的【紫宝石DIY】类型会消失。"
-  popup "【紫宝石DIY】卸载成功" "note" "已从 $N 个 Fusion 版本目录删除三档螺纹规格。|请重启 Fusion 360，|螺纹下拉里的【紫宝石DIY】类型会消失。|官网：www.zibaoshi.com"
+  popup "【紫宝石DIY】卸载成功" "note" "已从 $N 个 Fusion 版本目录删除 ZBS 螺纹规格文件。|请重启 Fusion 360，|螺纹下拉里的【紫宝石DIY】类型会消失。|官网：www.zibaoshi.com"
 fi
 echo
 echo "想重新安装：运行「【MAC电脑】一键安装.sh」"
