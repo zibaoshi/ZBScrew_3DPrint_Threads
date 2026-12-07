@@ -52,25 +52,18 @@ if not defined WEBROOT (
 
 echo       找到：!WEBROOT!
 
-echo [2/2] 删除所有版本目录里的三档螺纹规格 XML...
+echo [2/2] 删除所有版本目录里 ZBS 开头的螺纹规格 XML...
 set "M=0"
 for /d %%V in ("!WEBROOT!production\*") do (
   set "HIT=0"
-  if exist "%%V\Fusion\Server\Fusion\Configuration\ThreadData\ZBScrew_3DPrint_0.5.xml" (
-    del /q "%%V\Fusion\Server\Fusion\Configuration\ThreadData\ZBScrew_3DPrint_0.5.xml" >nul 2>&1
-    set /a HIT+=1
+  for %%F in ("%%V\Fusion\Server\Fusion\Configuration\ThreadData\ZBS*.xml") do (
+    if exist "%%~fF" (
+      del /q "%%~fF" >nul 2>&1
+      set /a HIT+=1
+    )
   )
-  if exist "%%V\Fusion\Server\Fusion\Configuration\ThreadData\ZBScrew_3DPrint_0.3.xml" (
-    del /q "%%V\Fusion\Server\Fusion\Configuration\ThreadData\ZBScrew_3DPrint_0.3.xml" >nul 2>&1
-    set /a HIT+=1
-  )
-  if exist "%%V\Fusion\Server\Fusion\Configuration\ThreadData\ZBScrew_3DPrint_0.2.xml" (
-    del /q "%%V\Fusion\Server\Fusion\Configuration\ThreadData\ZBScrew_3DPrint_0.2.xml" >nul 2>&1
-    set /a HIT+=1
-  )
-  if exist "%%V\Fusion\Server\Fusion\Configuration\ThreadData\ZBScrew_3DPrint.xml" del /q "%%V\Fusion\Server\Fusion\Configuration\ThreadData\ZBScrew_3DPrint.xml" >nul 2>&1
   if !HIT! GTR 0 (
-    echo       已从 %%V 删除 !HIT! 个规格文件
+    echo       已从 %%V 删除 !HIT! 个 ZBS 规格文件
     set /a M+=1
   )
 )
@@ -82,8 +75,8 @@ if !M! EQU 0 (
   call :POPUP "【紫宝石DIY】卸载提示" "没有找到已安装的螺纹规格，|可能之前没装过或已经删了。|官网：www.zibaoshi.com" "Warning"
 ) else (
   echo 卸载完成！请重启 Fusion 360。
-  echo 重启后螺纹下拉里的【紫宝石DIY】三个档位都会消失。
-  call :POPUP "【紫宝石DIY】卸载成功" "已从 !M! 个 Fusion 版本目录删除三档螺纹规格。|请重启 Fusion 360，|螺纹下拉里的【紫宝石DIY】类型会消失。|想重新安装：双击一键安装.bat|官网：www.zibaoshi.com" "Information"
+  echo 重启后螺纹下拉里的【紫宝石DIY】规格会消失。
+  call :POPUP "【紫宝石DIY】卸载成功" "已从 !M! 个 Fusion 版本目录删除 ZBS 螺纹规格文件。|请重启 Fusion 360，|螺纹下拉里的【紫宝石DIY】类型会消失。|想重新安装：双击一键安装.bat|官网：www.zibaoshi.com" "Information"
 )
 echo 想重新安装：双击「【Windows电脑】一键安装.bat」
 echo 更多教程：www.zibaoshi.com
